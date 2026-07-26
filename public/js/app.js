@@ -98,6 +98,12 @@ async function pintarCausas(causas) {
             <button type="submit">Apoyar causa</button>
           </form>
 
+          <p>
+            <button type="button" onclick="descargarPdf(${causa.id})">
+              Descargar PDF
+            </button>
+          </p>
+
           <div class="apoyos" id="apoyos-${causa.id}">
             Cargando comentarios...
           </div>
@@ -192,7 +198,15 @@ async function registrarApoyo(event, causaId) {
   }
 }
 
+function descargarPdf(causaId) {
+  window.open(`/api/pdf/${causaId}`, "_blank");
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("formCausa").addEventListener("submit", crearCausa);
   cargarCausas();
 });
+
+
+
+
